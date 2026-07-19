@@ -23,7 +23,14 @@ This project focuses on building an end-to-end ETL (Extract, Transform, Load) pi
 
 ---
 
+## 📂 Project Structure
+* `etl_pipeline.py` - Main Python script containing the transformation logic and database pipeline.
+* `create_tables.sql` - SQL script generated from SSMS to initialize the database schema.
+* `netflix_titles.csv` - The raw data source used for this project.
+
+---
+
 ## 🚀 Key Transformation Steps Covered
 * **Date Standardization:** Fixed inconsistent date-added formats, ensuring smooth transition into SQL `DATE` data type.
-* **Data Typings:** Converted object columns into proper categorical or text formats to save database memory.
-* **Handling Nulls:** Replaced or dropped missing entries logically without losing critical insights.
+* **Data Typings:** Converted object columns into proper categorical or text formats (`nvarchar`/`varchar`) to save database memory.
+* **Handling Nulls:** Replaced missing entries in critical columns (Director, Cast, Country) with 'unknown' without losing rows.
